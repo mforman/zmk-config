@@ -20,6 +20,22 @@ After cloning fresh or after a `west.yml` change:
 direnv exec . just init   # west init + update + zephyr-export
 ```
 
+### Docker build (no Nix)
+
+`./build.sh` builds in ZMK's official image and only needs docker + colima:
+
+```bash
+./build.sh                            # all targets in build.yaml
+./build.sh left                       # targets whose name contains "left"
+./build.sh all -p                     # pristine
+MATRIX=build-debug.yaml ./build.sh    # USB-logging builds
+```
+
+It starts colima if it's down and stops it again afterwards. Sources and build
+cache live in the `zmk-workspace` docker volume and re-sync when `west.yml`
+changes. The image is pinned by digest; bump it when Zephyr's version changes.
+`just draw` and `just test` still need the Nix shell.
+
 ## Common commands
 
 ```bash
