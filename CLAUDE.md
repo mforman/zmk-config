@@ -14,11 +14,13 @@ The nix shell activates automatically via `direnv` when you `cd` into the worksp
 direnv exec . just <recipe>
 ```
 
-After cloning fresh or after a `west.yml` change:
+After cloning fresh:
 
 ```bash
 direnv exec . just init   # west init + update + zephyr-export
 ```
+
+After a `west.yml` change, run `just update` then `west zephyr-export` (`just init` fails on an initialized workspace).
 
 ## Common commands
 
@@ -26,7 +28,7 @@ direnv exec . just init   # west init + update + zephyr-export
 just build all            # build all targets in build.yaml
 just build all -p         # pristine (clean) build
 just build urchin         # build only the urchin targets
-just update               # pull latest module revisions (after west.yml changes)
+just update               # check out the revisions pinned in west.yml
 just draw                 # regenerate draw/base.svg from base.keymap
 just list                 # list all build targets
 just clean                # delete .build/ and firmware/
@@ -94,7 +96,7 @@ Combos are in `config/combos.dtsi` using `ZMK_COMBO` macros from zmk-helpers. Ke
 - `zmk` → a `main` commit on the zmkfirmware remote (Zephyr 4.1 era)
 - urob modules (adaptive-key, auto-layer, helpers, tri-state) → matching `main` commits on the urob remote
 - `zephyr` → `v4.1.0+zmk-fixes` on the zmkfirmware remote, with a `name-allowlist`; **keep `lvgl`** in it (the nice_view display needs it) and `mbedtls`
-- `urchin-zmk-module` (duckyb) tracks `main`
+- `urchin-zmk-module` → a `main` commit on the duckyb remote
 - Board ID is `nice_nano//zmk` in `build.yaml` (ZMK `main` renamed it from `nice_nano_v2`)
 
 The display uses ZMK's **stock `nice_view`** shield. The third-party `nice-view-battery` widget was dropped: its lvgl-9 port (a community fork) hung the firmware at runtime. Stock `nice_view` still shows battery, output/profile status, and layer.
