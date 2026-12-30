@@ -97,7 +97,10 @@ Combos are in `config/combos.dtsi` using `ZMK_COMBO` macros from zmk-helpers. Ke
 - `urchin-zmk-module` (duckyb) tracks `main`
 - Board ID is `nice_nano//zmk` in `build.yaml` (ZMK `main` renamed it from `nice_nano_v2`)
 
-The display uses ZMK's **stock `nice_view`** shield. The third-party `nice-view-battery` widget was dropped: its lvgl-9 port (a community fork) hung the firmware at runtime. Stock `nice_view` still shows battery, output/profile status, and layer.
+The display uses the third-party `nice_view_battery` shield, from ngpbach's lvgl-9
+port of `infely/nice-view-battery` (upstream only supports lvgl 8). An earlier port
+(geratrevino115) hung the firmware at runtime, so test on hardware before bumping
+the pin. To fall back to ZMK's stock screen, use `nice_view` in `build.yaml`.
 
 **Do not upgrade the `flake.nix`/`flake.lock`** unless Zephyr's major version also changes — the Nix SDK (0.16.x) must match the Zephyr version. The flake's `libatomic` shim and `LD_LIBRARY_PATH` export are guarded to Linux only; on macOS `libatomic.so` doesn't exist and the unguarded version breaks `nix develop`.
 

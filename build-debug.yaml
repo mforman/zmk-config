@@ -21,12 +21,12 @@
 ---
 include:
   - board: nice_nano//zmk
-    shield: urchin_left nice_view_adapter nice_view
+    shield: urchin_left nice_view_adapter nice_view_battery
     snippet: zmk-usb-logging
     artifact-name: urchin_left-debug
     cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_BT_LOG_LEVEL_INF=y
   - board: nice_nano//zmk
-    shield: urchin_right nice_view_adapter nice_view
+    shield: urchin_right nice_view_adapter nice_view_battery
     snippet: zmk-usb-logging
     artifact-name: urchin_right-debug
     cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_BT_LOG_LEVEL_INF=y
