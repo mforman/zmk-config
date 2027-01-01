@@ -20,7 +20,21 @@ After cloning fresh:
 direnv exec . just init   # west init + update + zephyr-export
 ```
 
-After a `west.yml` change, run `just update` then `west zephyr-export` (`just init` fails on an initialized workspace).
+### Docker build (no Nix)
+
+`./build.sh` builds in ZMK's official image and only needs docker + colima:
+
+```bash
+./build.sh                            # all targets in build.yaml
+./build.sh left                       # targets whose name contains "left"
+./build.sh all -p                     # pristine
+MATRIX=build-debug.yaml ./build.sh    # USB-logging builds
+```
+
+It starts colima if it's down and stops it again afterwards. Sources and build
+cache live in the `zmk-workspace` docker volume and re-sync when `west.yml`
+changes. The image is pinned by digest; bump it when Zephyr's version changes.
+`just draw` and `just test` still need the Nix shell.
 
 ## Common commands
 
@@ -99,7 +113,10 @@ Combos are in `config/combos.dtsi` using `ZMK_COMBO` macros from zmk-helpers. Ke
 - `urchin-zmk-module` → a `main` commit on the duckyb remote
 - Board ID is `nice_nano//zmk` in `build.yaml` (ZMK `main` renamed it from `nice_nano_v2`)
 
-The display uses ZMK's **stock `nice_view`** shield. The third-party `nice-view-battery` widget was dropped: its lvgl-9 port (a community fork) hung the firmware at runtime. Stock `nice_view` still shows battery, output/profile status, and layer.
+The display uses the third-party `nice_view_battery` shield, from ngpbach's lvgl-9
+port of `infely/nice-view-battery` (upstream only supports lvgl 8). An earlier port
+(geratrevino115) hung the firmware at runtime, so test on hardware before bumping
+the pin. To fall back to ZMK's stock screen, use `nice_view` in `build.yaml`.
 
 **Do not upgrade the `flake.nix`/`flake.lock`** unless Zephyr's major version also changes — the Nix SDK (0.16.x) must match the Zephyr version. The flake's `libatomic` shim and `LD_LIBRARY_PATH` export are guarded to Linux only; on macOS `libatomic.so` doesn't exist and the unguarded version breaks `nix develop`.
 

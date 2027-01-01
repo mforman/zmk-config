@@ -24,6 +24,8 @@ manifest:
       url-base: https://github.com/urob
     - name: duckyb
       url-base: https://github.com/duckyb
+    - name: ngpbach
+      url-base: https://github.com/ngpbach
 
   projects:
     - name: zmk
@@ -34,6 +36,11 @@ manifest:
     - name: urchin-zmk-module
       remote: duckyb
       revision: a3ab64fa7779f82675695f3d7d17f705f840da25 # main (11/14/2024)
+
+    # lvgl-9 port of infely/nice-view-battery
+    - name: nice-view-battery
+      remote: ngpbach
+      revision: 03d27f8b915b039dccf11c086f15b866dab08906 # main (10/12/2026)
 
     # ZMK modules
     - name: zmk-adaptive-key
